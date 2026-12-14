@@ -1,3 +1,9 @@
+## [0.2.0-dev.1](https://github.com/ssense1337/morphe-patches/compare/v0.1.3...v0.2.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* add Astral support for Discord on Android ([b759e90](https://github.com/ssense1337/morphe-patches/commit/b759e907fbdcd7bf25e50b6f5646f4ad3f098837))
+
 ## [0.1.3](https://github.com/sunbird-tools/morphe-patches/compare/v0.1.2...v0.1.3) (2026-12-12)
 
 ### 🐛 Bug Fixes
