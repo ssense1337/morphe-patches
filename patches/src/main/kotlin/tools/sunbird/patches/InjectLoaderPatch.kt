@@ -6,6 +6,7 @@ import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import org.w3c.dom.Element
+import tools.sunbird.patches.astral.ASTRAL_FACTORY
 
 /**
  * Where builds keep the guest, newest first, as `host.rs` in Sunbird lists them. From 358207 it is
@@ -44,6 +45,12 @@ val injectLoaderPatch = patch(
     dependsOn(launcherPatch)
 
     execute {
+        document("AndroidManifest.xml").use { manifest ->
+            val application = manifest.getElementsByTagName("application").item(0) as Element
+            if (application.getAttribute("android:appComponentFactory") == ASTRAL_FACTORY) {
+                throw PatchException("Select either Astral or Sunbird, not both.")
+            }
+        }
         val entries = listApkEntries("lib/")
         val host = HOST_LIBRARIES.firstOrNull { library -> entries.any { it.endsWith("/$library") } }
             ?: throw PatchException("No Discord host library found. Patch a bundle that carries lib/<abi>/libapp.so.")

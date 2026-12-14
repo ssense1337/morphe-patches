@@ -44,6 +44,9 @@ jobs:
           curl -fsSL "$base/libshadowhook_nothing-arm64.so" -o "$dir/libshadowhook_nothing-arm64.so"
           curl -fsSL "$base/libshadowhook_nothing-armv7.so" -o "$dir/libshadowhook_nothing-armv7.so"
 
+      - name: Fetch pinned Astral artifacts
+        run: bash scripts/fetch-astral.sh
+
       # Semantic release runs its own Gradle build command.
       # Only dev and main branch will generate a release as specified by .releaserc
       - name: Release

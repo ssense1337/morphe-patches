@@ -43,6 +43,20 @@ animalsniffer {
 }
 
 tasks {
+    val astralDir = layout.projectDirectory.dir("src/main/resources/astral")
+    val astralRequiredFiles = listOf(
+        "loader.dex", "lib/arm64-v8a/libastral.so", "assets/astral/catalog/index.toml", "LICENSE", "SOURCE.txt",
+    ).map(astralDir::file)
+    processResources {
+        inputs.files(astralRequiredFiles)
+        doFirst {
+            val missing = astralRequiredFiles.filter { !it.asFile.isFile || it.asFile.length() == 0L }
+            check(missing.isEmpty()) {
+                "Missing Astral release inputs: ${missing.joinToString { it.asFile.name }}. Run bash scripts/fetch-astral.sh."
+            }
+        }
+    }
+
     val patchesFile = jar.flatMap { it.archiveFile }
 
     register<JavaExec>("generatePatchesList") {

@@ -3,6 +3,7 @@ package tools.sunbird.patches
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.SupportedAbi
 
 object Constants {
     val COMPATIBILITY_DISCORD = Compatibility(
@@ -16,6 +17,24 @@ object Constants {
             // Stable boots the React Native client, so only alphas run Phoenix. Sunbird's locators
             // trail new alphas by a few days, so this tracks Sunbird's Android pin in web/discord.json.
             AppTarget(version = "359.1 - Alpha"),
+        ),
+    )
+
+    const val ASTRAL_VERSION = "359.11 - Alpha"
+    const val ASTRAL_VERSION_CODE = 359211
+
+    /** Astral and its HTTP compatibility fix are pinned to one arm64 build. */
+    val COMPATIBILITY_DISCORD_ASTRAL = Compatibility(
+        name = "Discord",
+        packageName = "com.discord",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0x5865F2,
+        targets = listOf(
+            AppTarget(
+                version = ASTRAL_VERSION,
+                versionCodes = mapOf(SupportedAbi.ARM64_V8A to ASTRAL_VERSION_CODE),
+                isExperimental = true,
+            ),
         ),
     )
 }

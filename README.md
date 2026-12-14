@@ -1,43 +1,39 @@
-# Sunbird Patches
+# Sunbird and Astral Patches
 
-Sunbird as a [Morphe](https://github.com/MorpheApp) patchset. One patch installs the Sunbird loader
-into Discord, so Morphe Manager builds and signs the APK with the user's own key, next to the
-`sunbird.tools` site build.
+A [Morphe](https://github.com/MorpheApp) patch bundle for Discord. Morphe Manager applies the patch to your own Discord bundle and signs the resulting APK with your key.
 
-## What the patch does
+## Install
 
-The `Sunbird` patch runs on `com.discord` bundles and, for each ABI present:
+1. Import the release `.mpp` in Morphe Manager as a patch source.
+2. Supply the **full, unmodified Discord APKM** for your selected patch. A base APK alone is not enough. Keep the device's density and language splits; missing splits can leave icons blank.
+3. **Select one loader:** Sunbird or Astral. Do not enable both.
 
-- Renames the host library's `DT_NEEDED` `liblog.so` to `libplm.so`, so Android loads the loader at
-  `dlopen` and its constructor starts the runtime. The loader keeps `liblog.so` bound through its own
-  dependency, and the two names are the same length so the `.dynstr` entry is rewritten in place.
-- Adds `lib/<abi>/libplm.so` (the loader) and `lib/<abi>/libplm.plugins.so` (an empty `{}` bundle).
-- Restores the older Sunbird icon aliases that Discord's redesigned drawable set dropped.
+**Astral is experimental:** Discord **359.11 Alpha (`359211`)**, **arm64-v8a** only. Its HTTP compatibility fix is automatic, and the patch opens Phoenix's access gate for accounts outside Discord's test group, as Astral's own sideload build does. To keep stock Discord installed alongside it, set Astral's **Package name** option to `com.discord.astral`. Leave it as `com.discord` to keep Discord's package ID. Android cannot update an installed app with an APK signed by a different key.
 
-The client-access gate is left alone on disk. The loader opens it in memory by hooking its evaluator,
-so a Morphe-signed APK needs no gate patch. See `crates/runtime-mobile/src/gate.rs` in the Sunbird
-repo.
+Sunbird retains its own compatibility targets in Morphe Manager. Astral's iOS and Xposed builds are not part of this bundle.
 
-## Building
+## Build
 
-`buildAndroid` fetches `app.morphe.patches` and `morphe-patcher` from the Morphe GitHub package
-registry, so a `GITHUB_TOKEN` (or `gpr.user`/`gpr.key` in `gradle.properties`) with `read:packages`
-is required.
-
-The loader is built in `sunbird-tools/sunbird` and served by the site. CI drops the current loader
-per ABI into `patches/src/main/resources/loader/` before the build. To build locally, place
-`libphoenix-arm64.so` and `libphoenix-armv7.so` there first:
+Requires JDK 21, Bash, `curl`, `unzip`, and `sha256sum`. The public Gradle build does not require a GitHub token.
 
 ```sh
-base="https://assets.sunbird.tools/plugins"
-curl -fsSL "$base/libphoenix-android-arm64.so" -o patches/src/main/resources/loader/libphoenix-arm64.so
-curl -fsSL "$base/libphoenix-android-armv7.so" -o patches/src/main/resources/loader/libphoenix-armv7.so
-./gradlew buildAndroid
+base=https://assets.sunbird.tools/plugins
+dir=patches/src/main/resources/loader
+mkdir -p "$dir"
+for abi in arm64 armv7; do
+  curl -fsSL "$base/libphoenix-android-$abi.so" -o "$dir/libphoenix-$abi.so"
+  curl -fsSL "$base/libshadowhook_nothing-$abi.so" -o "$dir/libshadowhook_nothing-$abi.so"
+done
+bash scripts/fetch-astral.sh
+./gradlew :patches:buildAndroid :patches:generatePatchesList
 ```
 
-The `.mpp` bundle lands in `patches/build/libs/`. Load it in Morphe Manager as a patch source.
+CI fetches the same inputs. The Astral script verifies the pinned upstream archive before extracting assets. The bundle lands in `patches/build/libs/`. Publish the `.mpp`, not a patched Discord APK or a signing keystore.
+
+## Upstream source and licenses
+
+The patch code is [GPLv3](LICENSE). The bundle includes components from [Astral 0.14.0](https://github.com/astral-app/astral/releases/tag/v0.14.0), licensed under AGPLv3. Its [corresponding upstream source](https://github.com/astral-app/astral/archive/6a0c7b126aec1ae5f24aad2701bc1052e3bacdf6.tar.gz), license, and release reference are also identified in `astral/SOURCE.txt` and `astral/LICENSE` inside the bundle.
 
 ## Releases
 
-A `fix:` or `feat:` commit cuts a pre-release on `dev`. Merging `dev` into `main` cuts a stable
-release. The loader version tracks the site, so a repatch in Morphe Manager picks up loader updates.
+A `fix:` or `feat:` commit can cut a prerelease on `dev`. Merging `dev` into `main` cuts a stable bundle release; Astral's target remains marked experimental.

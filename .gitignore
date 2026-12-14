@@ -137,3 +137,10 @@ local.properties
 # Loader binaries fetched at build time, never committed
 /patches/src/main/resources/loader/*.so
 /.gh/
+
+### Astral
+# astral loader artifacts (libastral.so, loader.dex, resources) extracted from a released
+# astral.apks by scripts/fetch-astral.sh, never committed. The patch reads them from
+# patches/src/main/resources/astral, and /vendored/astral keeps the same files staged.
+/patches/src/main/resources/astral/
+/vendored/

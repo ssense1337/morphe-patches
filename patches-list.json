@@ -3,6 +3,45 @@
   "version": "0.1.3",
   "patches": [
     {
+      "name": "Astral",
+      "description": "Installs Astral on Discord 359.11 Alpha (arm64) and opens Phoenix's access gate. Select this instead of Sunbird.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.discord",
+          "name": "Discord",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#5865F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "359.11 - Alpha",
+              "versionCodes": {
+                "ARM64_V8A": 359211
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "Keep com.discord or use com.discord.astral to install alongside Discord.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "com.discord",
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Sunbird",
       "description": "Loads Sunbird into Discord by replacing the host's liblog.so dependency.",
       "default": true,

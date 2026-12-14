@@ -5,6 +5,9 @@ pluginManagement {
         gradlePluginPortal()
         google()
         maven {
+            // The plugin marker app.morphe.patches only ever lived on GitHub Packages, which needs
+            // credentials even for public packages. The portal publishes software.morphe.patches,
+            // and Morphe Patcher itself is on Maven Central, so no token is required to build.
             name = "GitHubPackages"
             url = uri("https://maven.pkg.github.com/MorpheApp/registry")
             credentials {
@@ -17,5 +20,5 @@ pluginManagement {
 }
 
 plugins {
-    id("app.morphe.patches") version "2.1.2"
+    id("software.morphe.patches") version "2.3.0"
 }
