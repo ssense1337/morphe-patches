@@ -2,8 +2,21 @@ rootProject.name = "sunbird-patches"
 
 pluginManagement {
     repositories {
-        gradlePluginPortal()
-        google()
+        if (System.getenv("GITHUB_ACTIONS") == "true") {
+            // Avoid Maven Central rate limits on shared GitHub-hosted runners.
+            maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
+            google {
+                content {
+                    includeGroupByRegex("com\\.android(\\..*)?")
+                    includeGroupByRegex("androidx(\\..*)?")
+                    includeGroup("com.google.testing.platform")
+                }
+            }
+            gradlePluginPortal()
+        } else {
+            gradlePluginPortal()
+            google()
+        }
         maven {
             // The plugin marker app.morphe.patches only ever lived on GitHub Packages, which needs
             // credentials even for public packages. The portal publishes software.morphe.patches,
@@ -21,4 +34,10 @@ pluginManagement {
 
 plugins {
     id("software.morphe.patches") version "2.3.0"
+}
+
+if (System.getenv("GITHUB_ACTIONS") == "true") {
+    dependencyResolutionManagement.repositories.named<MavenArtifactRepository>("MavenRepo") {
+        url = uri("https://maven-central.storage-download.googleapis.com/maven2")
+    }
 }
