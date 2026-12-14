@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T08:14:56",
-  "description": "Experimental Astral 0.14.0 support for Discord 359.11 Alpha (359211), arm64-v8a only. Includes the Phoenix override and an optional package name. Select Astral instead of Sunbird and use the full unmodified APKM. This patch bundle is unsigned.",
-  "download_url": "https://github.com/ssense1337/morphe-patches/releases/download/v0.2.0-dev.1/patches-0.2.0-dev.1.mpp",
+  "created_at": "2026-12-14T08:32:14",
+  "description": "## [0.2.0-dev.2](https://github.com/ssense1337/morphe-patches/compare/v0.2.0-dev.1...v0.2.0-dev.2) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* resolve release build dependencies on GitHub Actions ([4b3e5a2](https://github.com/ssense1337/morphe-patches/commit/4b3e5a26e9afcb01967a377b046c77eb201dd672))",
+  "download_url": "https://github.com/ssense1337/morphe-patches/releases/download/v0.2.0-dev.2/patches-0.2.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "0.2.0-dev.1"
+  "version": "0.2.0-dev.2"
 }
