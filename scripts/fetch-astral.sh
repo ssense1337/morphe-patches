@@ -27,9 +27,21 @@ printf '%s  %s\n' "$archive_sha" "$archive" | sha256sum --check --status || {
 }
 
 unzip -p "$archive" base.apk > "$work/base.apk"
-# Some unzip implementations do not let * cross directory separators.
-unzip -qo "$work/base.apk" classes.dex 'lib/arm64-v8a/libastral.so' \
-    'assets/astral/*' 'assets/astral/*/*' 'assets/astral/*/*/*' -d "$work/resources"
+# Enumerate exact entries: unzip implementations differ on whether * matches a slash.
+entries=$(unzip -Z1 "$work/base.apk")
+assets=()
+while IFS= read -r entry; do
+    entry=${entry%$'\r'}
+    case "$entry" in
+        */) ;;
+        assets/astral/*) assets+=("$entry") ;;
+    esac
+done <<< "$entries"
+if (( ${#assets[@]} == 0 )); then
+    echo "No Astral assets found in base.apk." >&2
+    exit 1
+fi
+unzip -q "$work/base.apk" classes.dex 'lib/arm64-v8a/libastral.so' "${assets[@]}" -d "$work/resources"
 mv "$work/resources/classes.dex" "$work/resources/loader.dex"
 curl -fsSL "https://raw.githubusercontent.com/astral-app/astral/$revision/LICENSE" -o "$work/resources/LICENSE"
 printf '%s  %s\n' "$license_sha" "$work/resources/LICENSE" | sha256sum --check --status || {
