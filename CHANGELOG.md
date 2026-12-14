@@ -1,3 +1,9 @@
+## [0.2.0-dev.3](https://github.com/ssense1337/morphe-patches/compare/v0.2.0-dev.2...v0.2.0-dev.3) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* update bundled Astral to 0.15.1 ([dce129f](https://github.com/ssense1337/morphe-patches/commit/dce129fe58884077f70b49cf055475d52c4121d5))
+
 ## [0.2.0-dev.2](https://github.com/ssense1337/morphe-patches/compare/v0.2.0-dev.1...v0.2.0-dev.2) (2026-12-14)
 
 ### 🐛 Bug Fixes
