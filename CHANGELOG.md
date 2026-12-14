@@ -1,3 +1,9 @@
+## [0.2.0-dev.2](https://github.com/ssense1337/morphe-patches/compare/v0.2.0-dev.1...v0.2.0-dev.2) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* resolve release build dependencies on GitHub Actions ([4b3e5a2](https://github.com/ssense1337/morphe-patches/commit/4b3e5a26e9afcb01967a377b046c77eb201dd672))
+
 ## [0.2.0-dev.1](https://github.com/ssense1337/morphe-patches/compare/v0.1.3...v0.2.0-dev.1) (2026-12-14)
 
 ### ✨ New Features
