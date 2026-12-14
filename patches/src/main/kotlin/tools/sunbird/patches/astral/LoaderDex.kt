@@ -73,16 +73,12 @@ fun originalComponentFactory(): String = try {
 fun verifyLoaderDexMatches(dex: ByteArray, signatureHex: String, factory: String) {
     if (!dex.containsAscii(signatureHex)) {
         throw PatchException(
-            "The vendored loader dex does not carry the APK's signing certificate. Vendored " +
-                "astral 0.14.0 targets Discord's release certificate; re-vendor loader.dex from " +
-                "an astral build for this APK.",
+            "The bundled Astral loader does not match this APK's signing certificate.",
         )
     }
     if (factory.isNotEmpty() && !dex.containsAscii(factory)) {
         throw PatchException(
-            "The vendored loader dex delegates to $VENDORED_FACTORY but the APK declares " +
-                "$factory. Vendored astral 0.14.0 targets the Discord alpha that uses it; " +
-                "re-vendor loader.dex from an astral build for this APK.",
+            "The bundled Astral loader does not match the APK's component factory: $factory.",
         )
     }
 }

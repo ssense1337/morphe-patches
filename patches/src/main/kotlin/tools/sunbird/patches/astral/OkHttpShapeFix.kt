@@ -22,7 +22,7 @@ private const val BUILDER = "Lm90/m0;"
 private const val HEADERS_BUILDER = "Lio/sentry/h6;"
 private const val STRING = "Ljava/lang/String;"
 
-// Astral 0.14.0 reflects into the response after consuming its body. Give those lookups
+// Astral reflects into the response after consuming its body. Give those lookups
 // the shape they expect without replacing the host's header handling.
 internal val okHttpShapeFix = patch {
     execute {

@@ -5,9 +5,9 @@ set -euo pipefail
 
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 dir="$root/patches/src/main/resources/astral"
-version=0.14.0
-revision=6a0c7b126aec1ae5f24aad2701bc1052e3bacdf6
-archive_sha=8afe10a0d79b309297d178661716066de228f0183b3de02d2fa515a36063da21
+version=0.15.1
+revision=8eecb8c8651822c753b7ecbf24dd037c88cae052
+archive_sha=f17062436532bb3154cc7d4125485846483c2870302bd57470729255f28cfe2c
 license_sha=8d56b405468aad11f87ab5763f901e276e08d9646ff5c8481b1762b6b789e9ed
 
 if (( $# > 1 )); then

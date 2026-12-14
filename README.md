@@ -32,7 +32,7 @@ CI fetches the same inputs. The Astral script verifies the pinned upstream archi
 
 ## Upstream source and licenses
 
-The patch code is [GPLv3](LICENSE). The bundle includes components from [Astral 0.14.0](https://github.com/astral-app/astral/releases/tag/v0.14.0), licensed under AGPLv3. Its [corresponding upstream source](https://github.com/astral-app/astral/archive/6a0c7b126aec1ae5f24aad2701bc1052e3bacdf6.tar.gz), license, and release reference are also identified in `astral/SOURCE.txt` and `astral/LICENSE` inside the bundle.
+The patch code is [GPLv3](LICENSE). The bundle includes components from [Astral 0.15.1](https://github.com/astral-app/astral/releases/tag/v0.15.1), licensed under AGPLv3. Its [corresponding upstream source](https://github.com/astral-app/astral/archive/8eecb8c8651822c753b7ecbf24dd037c88cae052.tar.gz), license, and release reference are also identified in `astral/SOURCE.txt` and `astral/LICENSE` inside the bundle.
 
 ## Releases
 
